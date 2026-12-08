@@ -1,87 +1,51 @@
 import React from 'react'
 import { useContext } from 'react'
+import { useParams } from 'react-router'
 import ContactMessage from './ContactMessage/ContactMessage'
 import { ContactContext } from '../../../Context/ContactContext'
+import { formatMessageDate } from '../../../utils/formatDate'
+import './ContactList.css'
 
-export default function ContactList() {
-    console.log('entre al componente')
-    const result = useContext(ContactContext)
-    console.log(`Obtengo ${result}`)
-    
+export default function ContactList({ search = "", activeFilter = "all" }) {
+    const { contacts } = useContext(ContactContext)
+    const { id: selectedId } = useParams()
 
-    const contacts = result.contacts
-    
-     if(contacts.length === 0){
-        return <span>No hay contactos agregados</span>
+    if (contacts.length === 0) {
+        return <span className='ContactListEmpty'>No hay contactos agregados</span>
     }
-    const contactListJSX = []
-    for(const contact of contacts){
-        let ultimo_mensaje = contact.mensajes[contact.mensajes.length - 1].contenido
-        contactListJSX.push(
-                <li>
-                    <ContactMessage
-                    title={contact.avatar}
-                    name={contact.nombre}
-                    message={ultimo_mensaje}
-                    hour={formatMessageDate(contact.mensajes[contact.mensajes.length-1].fecha)}
-                    quantity={getUnreadMessages(contact)}
-                    />
-                </li>
-        )
+
+    const searchText = search.trim().toLowerCase()
+    const filteredContacts = contacts.filter((contact) => {
+        if (searchText && !contact.nombre.toLowerCase().includes(searchText)) {return false}
+        if (activeFilter === "unread"){ return getUnreadMessages(contact) > 0 }
+        if (activeFilter === "favorites" || activeFilter === "groups") {return false}
+        return true 
+    })
+
+    if (filteredContacts.length === 0) {
+        return <span className='ContactListEmpty'>No se encontraron chats</span>
     }
-  return (
-    <ol className='ContactList'>
-        {contactListJSX}
-    </ol>
-  )
-}
 
-function formatMessageDate(dateString) {
-  const date = new Date(dateString);
-  const now = new Date();
-
-  const messageDay = new Date(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate()
-  );
-
-  const today = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate()
-  );
-
-  const difference = Math.floor(
-    (today - messageDay) / (1000 * 60 * 60 * 24)
-  );
-
-  // Si es hoy, mostramos la hora.
-  if (difference === 0) {
-    return date.toLocaleTimeString("es-AR", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  }
-
-  // Si fue ayer.
-  if (difference === 1) {
-    return "Ayer";
-  }
-
-  // Si fue durante esta semana.
-  if (difference > 1 && difference < 7) {
-    return date.toLocaleDateString("es-AR", {
-      weekday: "long",
-    });
-  }
-
-  // Si es más antiguo.
-  return date.toLocaleDateString("es-AR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+    return (
+        <ol className='ContactList'>
+            {filteredContacts.map((contact) => {
+                const ultimo_mensaje = contact.mensajes[contact.mensajes.length - 1]
+                return (
+                    <li key={contact.id}>
+                        <ContactMessage
+                            id={contact.id}
+                            avatar={contact.avatar}
+                            name={contact.nombre}
+                            message={ultimo_mensaje ? ultimo_mensaje.contenido : ""}
+                            hour={ultimo_mensaje ? formatMessageDate(ultimo_mensaje.fecha) : ""}
+                            quantity={getUnreadMessages(contact)}
+                            selected={String(contact.id) === selectedId}
+                        />
+                    </li>
+                )
+            })}
+        </ol>
+    )
 }
 
 function getUnreadMessages(contact) {

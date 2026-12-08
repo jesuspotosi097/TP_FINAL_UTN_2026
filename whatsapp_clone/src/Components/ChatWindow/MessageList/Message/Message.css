@@ -1,16 +1,15 @@
-
 .message {
     display: flex;
-    align-items: flex-end;
-    gap: 8px;
+    flex-direction: column;
+    gap: 2px;
 
     max-width: 65%;
-    padding: 8px 10px 6px;
+    min-width: 90px;
+    padding: 6px 10px 6px;
 
     border-radius: 8px;
     box-sizing: border-box;
-
-    position: relative;
+    text-align: left;
 }
 
 .message-sent {
@@ -25,18 +24,52 @@
     border-top-left-radius: 0;
 }
 
+.message-author {
+    font-size: 12px;
+    font-weight: 600;
+    color: #53bdeb;
+}
+
+.message-sent .message-author {
+    color: #a7e8d5;
+}
+
 .message-text {
     margin: 0;
     color: #e9edef;
     font-size: 14px;
     line-height: 1.4;
-
+    white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
-.message-time {
-    flex-shrink: 0;
+.message-meta {
+    align-self: flex-end;
+    display: flex;
+    gap: 4px;
     color: #aebac1;
     font-size: 11px;
     white-space: nowrap;
+}
+
+.message-status {
+    letter-spacing: -3px;
+    padding-right: 3px;
+}
+
+.message-status--seen {
+    color: #53bdeb;
+}
+
+@media (max-width: 767px) {
+    .message {
+        max-width: 85%;
+    }
+}
+
+/* Pantallas muy anchas: las burbujas no se estiran de mas */
+@media (min-width: 1600px) {
+    .message {
+        max-width: 50%;
+    }
 }

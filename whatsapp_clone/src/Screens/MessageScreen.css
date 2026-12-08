@@ -1,4 +1,28 @@
 .ContainerMain{
     display: flex;
     flex-direction: row;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* Celulares: se ve una sola columna por pantalla, como en la app movil */
+@media (max-width: 767px) {
+    .ContainerMain{
+        flex-direction: column;
+    }
+
+    /* En "/" se ve la lista y la barra de navegacion abajo */
+    .ContainerMain--home .sidebar{
+        order: 2;
+    }
+    .ContainerMain--home .not-contact-selected{
+        display: none;
+    }
+
+    /* En "/contacto/:id" se ve solo el chat (se vuelve con la flecha) */
+    .ContainerMain--chat .sidebar,
+    .ContainerMain--chat .contact-panel{
+        display: none;
+    }
 }

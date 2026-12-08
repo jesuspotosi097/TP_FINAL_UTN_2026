@@ -11,12 +11,12 @@ function ContactPanel() {
     return (
         <section className="contact-panel">
             <div className="contact-panel-tools">
-                 <ContactHeader
-                TitleHeader='WathsApp'
-                title1='Menu'
-                title2='Nuevo chat'
+                <ContactHeader
+                    TitleHeader='WhatsApp'
+                    title1='Menu'
+                    title2='Nuevo chat'
                 />
-                
+
                 <ContactSearch
                     value={search}
                     onChange={setSearch}
@@ -28,7 +28,7 @@ function ContactPanel() {
                 />
             </div>
             <div className="contact-panel-list">
-                <ContactList/>
+                <ContactList search={search} activeFilter={activeFilter} />
             </div>
         </section>
     )

@@ -33,6 +33,8 @@ export default function OptionList() {
     <div className="ContainerOptions">
       {optionList.map((option) => (
         <SidebarButton
+          key={option.id}
+          to="/en-construccion"
           title={option.title}
           icon={option.svg}
         />

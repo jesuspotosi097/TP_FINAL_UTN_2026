@@ -1,6 +1,8 @@
 .sidebar {
     width: 64px;
+    flex-shrink: 0;
     height: 100vh;
+    height: 100dvh;
     background-color: #1D1F1F;
     display: flex;
     flex-direction: column;
@@ -22,4 +24,40 @@
     flex-direction: column;
     align-items: center;
     gap: 12px;
+}
+
+/* Celulares: el sidebar pasa a ser una barra horizontal abajo */
+@media (max-width: 767px) {
+    .sidebar {
+        width: 100%;
+        height: 60px;
+        border-top: 1px solid #222d34;
+    }
+
+    .sidebar-navigation,
+    .sidebar-main,
+    .sidebar-secondary {
+        flex-direction: row;
+    }
+
+    .sidebar-navigation {
+        padding: 0 8px;
+        justify-content: space-around;
+    }
+
+    .sidebar-main {
+        flex: 1;
+        justify-content: space-around;
+        gap: 4px;
+    }
+
+    .sidebar-secondary {
+        gap: 4px;
+    }
+
+    /* Ocultamos Meta AI y Multimedia para que entren en 320px */
+    .sidebar-main > :nth-child(6),
+    .sidebar-secondary > :first-child {
+        display: none;
+    }
 }

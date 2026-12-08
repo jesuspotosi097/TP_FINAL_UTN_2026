@@ -12,3 +12,15 @@
     overflow-y: auto;
 }
 
+.message-list--empty {
+    align-items: center;
+    justify-content: center;
+    color: #8696a0;
+    font-size: 14px;
+}
+
+@media (max-width: 767px) {
+    .message-list {
+        padding: 12px;
+    }
+}

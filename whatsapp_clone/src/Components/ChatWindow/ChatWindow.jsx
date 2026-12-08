@@ -1,44 +1,23 @@
+import { useContext } from "react";
 import ChatHeader from "./ChatHeader/ChatHeader"
 import MessageList from "./MessageList/MessageList";
 import MessageInput from "./MessageInput/MessageInput";
-
+import { ContactContext } from "../../Context/ContactContext";
 import "./ChatWindow.css";
 
-const messages = [
-  {
-    id: 1,
-    text: "Hola, ¿cómo estás?",
-    time: "14:30",
-    sent: false
-  },
-  {
-    id: 2,
-    text: "¡Bien! ¿Y vos?",
-    time: "14:31",
-    sent: true
-  },
-  {
-    id: 3,
-    text: "Todo bien, ¿qué haces?",
-    time: "14:32",
-    sent: false
-  },
-  {
-    id: 4,
-    text: "Acá trabajando en un proyecto de React.",
-    time: "14:33",
-    sent: true
-  }
-];
+// Recibe el contacto seleccionado lo busca MessageScreen con el id de la URL
+function ChatWindow({ contact }) {
+  const { addMessage } = useContext(ContactContext)
 
-function ChatWindow() {
+  function handleSend(text) {
+    addMessage(contact.id, text)
+  }
+
   return (
     <section className="chat-window">
-      <ChatHeader 
-        name = 'Jesus'
-      />
-      <MessageList messages={messages} />
-      <MessageInput />
+      <ChatHeader contact={contact} />
+      <MessageList messages={contact.mensajes} contactName={contact.nombre} />
+      <MessageInput onSend={handleSend} />
     </section>
   );
 }

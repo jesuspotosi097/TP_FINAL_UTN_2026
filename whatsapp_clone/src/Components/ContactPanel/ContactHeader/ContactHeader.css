@@ -3,12 +3,14 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding-left: 15px;
-    padding-right: 15px;
+    padding: 6px 0 12px;
 }
 
 .Title{
-    font-size: 30px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #e9edef;
+    margin: 0;
 }
 
 .ContainerButton{
@@ -27,6 +29,7 @@
     border-radius: 50px;
     border: none;
     background-color: #111B21;
+    color: #aebac1;
 }
 
 .Button:hover{

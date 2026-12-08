@@ -1,4 +1,15 @@
 .ContactList{
     display: flex;
     flex-direction: column;
+    list-style: none;
+    margin: 0;
+    padding: 0 8px;
+}
+
+.ContactListEmpty{
+    display: block;
+    padding: 24px;
+    color: #8696a0;
+    font-size: 14px;
+    text-align: center;
 }

@@ -2,9 +2,19 @@
     flex: 1;
     min-width: 0;
     height: 100vh;
+    height: 100dvh;
 
     display: flex;
     flex-direction: column;
 
     background-color: #0b141a;
+}
+
+@media (max-width: 767px) {
+    .chat-window {
+        width: 100%;
+        height: auto;
+        flex: 1;
+        min-height: 0;
+    }
 }

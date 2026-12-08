@@ -1,4 +1,4 @@
-.sidebar-button{
+.sidebar-button {
     height: 40px;
     width: 40px;
     display: flex;
@@ -7,10 +7,19 @@
     align-items: center;
     border-radius: 50px;
     border: none;
+    background-color: transparent;
+    color: #aebac1;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
 }
-.active{
-    background-color: rgba(201, 205, 206, 0.634);
-    svg{
-        background-color: beige;
-    }
+
+.sidebar-button:hover {
+    background-color: #2a3942;
+}
+
+.sidebar-button.active {
+    background-color: #2a3942;
+    color: #e9edef;
 }

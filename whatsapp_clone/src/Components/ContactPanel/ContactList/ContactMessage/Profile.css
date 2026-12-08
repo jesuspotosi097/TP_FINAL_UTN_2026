@@ -1,12 +1,13 @@
 .ContainerProfile{
     display: flex;
-    flex-direction: column;
-    text-align: center;
+    align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     height: 50px;
     width: 50px;
-    border-radius: 50px;
-    border: 1px solid rgb(120, 112, 112);
-    padding: 3px;
+    border-radius: 50%;
     background-color: #08476e;
+    color: #e9edef;
+    font-size: 20px;
+    font-weight: 600;
 }

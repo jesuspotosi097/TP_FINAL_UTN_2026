@@ -1,65 +1,115 @@
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
 .MessageElement{
     display: flex;
     flex-direction: row;
     justify-content:space-between;
     align-items: center;
+    gap: 10px;
     padding-left: 10px;
     padding-right: 10px;
-    height: 70px;
+    height: 72px;
     width: 100%;
-    border-radius: 20px;
+    border-radius: 12px;
     border: none;
     background-color: transparent;
+    text-decoration: none;
+    cursor: pointer;
 }
 .MessageElement:hover{
-    background-color:  #134b6d;
+    background-color: #202c33;
+}
+.MessageElementSelected,
+.MessageElementSelected:hover{
+    background-color: #2a3942;
 }
 
 .Container{
     display: flex;
     flex-direction: row;
+    align-items: center;
     gap:15px;
+    flex: 1;
+    min-width: 0;
+}
+
+.Avatar{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 
 .ContainerTextMessage{
     display: flex;
     flex-direction: column;
-    gap:1px;
+    gap:2px;
     align-items: start;
+    flex: 1;
+    min-width: 0;
     h3{
-        font-size: 20px;
-        color:white;
+        font-size: 17px;
+        font-weight: 500;
+        color:#e9edef;
     }
     p{
-        font-size: 16px;
-        color: gainsboro;
+        font-size: 14px;
+        color: #8696a0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+    h3{
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }
 
 .ContainerHourQuantityMessage{
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
 }
 
 .ContainerHour{
-    color:green;
+    color:#8696a0;
+    font-size: 12px;
+}
+.ContainerHourUnread{
+    color:#25d366;
 }
 .ContainerMessage{
-    width: 20px;
-    padding: 3px;
-    background-color: green;
+    min-width: 20px;
+    padding: 0 6px;
+    background-color: #25d366;
     color:  #111b21;
-    font-size: 16px;
+    font-size: 12px;
+    font-weight: 600;
     height:20px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     border-radius: 50px;
+}
+
+/* Celulares chicos: avatar y textos un poco mas compactos */
+@media (max-width: 400px) {
+    .Container{
+        gap: 10px;
+    }
+    .Avatar,
+    .MessageElement .ContainerProfile{
+        width: 44px;
+        height: 44px;
+    }
+    .ContainerTextMessage h3{
+        font-size: 16px;
+    }
+    .ContainerTextMessage p{
+        font-size: 13px;
+    }
 }

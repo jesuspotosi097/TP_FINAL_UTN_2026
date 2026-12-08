@@ -1,7 +1,8 @@
-
 .contact-panel {
-    width: 380px;
+    width: clamp(300px, 30vw, 480px);
+    flex-shrink: 0;
     height: 100vh;
+    height: 100dvh;
 
     display: flex;
     flex-direction: column;
@@ -11,22 +12,27 @@
     box-sizing: border-box;
 }
 
-.contact-panel-header {
-    padding: 20px 16px 12px;
-}
-
-.contact-panel-header h2 {
-    margin: 0;
-    color: #e9edef;
-    font-size: 22px;
-    font-weight: 600;
-}
-
 .contact-panel-tools {
     padding: 8px 16px;
 }
 
 .contact-panel-list {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
+}
+
+/* Celulares: la lista ocupa todo el ancho */
+@media (max-width: 767px) {
+    .contact-panel {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        border-right: none;
+    }
+
+    .contact-panel-tools {
+        padding: 8px 12px;
+    }
 }

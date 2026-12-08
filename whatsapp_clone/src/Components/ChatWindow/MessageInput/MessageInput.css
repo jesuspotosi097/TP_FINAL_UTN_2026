@@ -4,7 +4,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background-color: #0c2346;
+  background-color: #202c33;
+  flex-shrink: 0;
 }
 
 .message-input__field {
@@ -20,10 +21,21 @@
   font: inherit;
   font-size: 15px;
   line-height: 20px;
-  color: #111b21;
-  background-color: #dde5ff;
+  color: #e9edef;
+  background-color: #2a3942;
 }
 
 .message-input__field::placeholder {
-  color: #667781;
+  color: #8696a0;
+}
+/* Celulares: menos margen para que entre el campo de texto */
+@media (max-width: 480px) {
+  .message-input {
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .message-input__field {
+    padding: 10px 12px;
+  }
 }

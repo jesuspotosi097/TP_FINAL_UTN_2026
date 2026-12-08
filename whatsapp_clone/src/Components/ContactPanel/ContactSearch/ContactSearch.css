@@ -1,4 +1,3 @@
-
 .search-bar {
     height: 36px;
     display: flex;
@@ -36,7 +35,6 @@
     font-size: 14px;
 }
 
-/*Que hace*/
 .search-bar input::placeholder {
     color: #8696a0;
 }
