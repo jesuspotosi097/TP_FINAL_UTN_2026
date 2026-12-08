@@ -1,0 +1,14 @@
+.message-list {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 20px 6%;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+}
+

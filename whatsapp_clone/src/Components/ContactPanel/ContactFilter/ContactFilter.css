@@ -1,0 +1,39 @@
+
+.contact-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 0;
+    overflow-x: auto;
+}
+
+.filter-button {
+    flex-shrink: 0;
+
+    padding: 7px 12px;
+    border-radius: 20px;
+
+    border: 1px solid #37454f;
+    background-color: transparent;
+
+    color: #aebac1;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.filter-button:hover {
+    background-color: #26353d;
+}
+
+.filter-button.active {
+    background-color: #0a332c;
+    border-color: #0a332c;
+    color: #00a884;
+}
+
+.contact-filters::-webkit-scrollbar {
+    display: none;
+}

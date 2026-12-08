@@ -1,0 +1,40 @@
+.chat-header {
+  height: 64px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e9edef;
+  background-color: #141f26;
+}
+
+.chat-header__contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chat-header__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.chat-header__name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color:white;
+}
+
+.chat-header__status {
+  font-size: 12px;
+  color: #667781;
+}
+
+.chat-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

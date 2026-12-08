@@ -1,0 +1,10 @@
+.chat-window {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #0b141a;
+}

@@ -1,0 +1,42 @@
+
+.message {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+
+    max-width: 65%;
+    padding: 8px 10px 6px;
+
+    border-radius: 8px;
+    box-sizing: border-box;
+
+    position: relative;
+}
+
+.message-sent {
+    align-self: flex-end;
+    background-color: #005c4b;
+    border-top-right-radius: 0;
+}
+
+.message-received {
+    align-self: flex-start;
+    background-color: #202c33;
+    border-top-left-radius: 0;
+}
+
+.message-text {
+    margin: 0;
+    color: #e9edef;
+    font-size: 14px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.message-time {
+    flex-shrink: 0;
+    color: #aebac1;
+    font-size: 11px;
+    white-space: nowrap;
+}

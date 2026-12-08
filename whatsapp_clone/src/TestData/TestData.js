@@ -1,0 +1,481 @@
+import p1 from '../assets/Image/Perfil1.avif'
+import p2 from '../assets/Image/Perfil2.jpg'
+import p3 from '../assets/Image/Perfil3.jpg'
+import p4 from '../assets/Image/Perfil4.jpg'
+import p5 from '../assets/Image/Perfil5.jpg'
+import p6 from '../assets/Image/Perfil6.webp'
+import p7 from '../assets/Image/Perfil7.jpg'
+import p8 from '../assets/Image/Perfil8.jpg'
+import p9 from '../assets/Image/Perfil9.jpg'
+
+
+const ContactState = [
+  {
+    id: 1,
+    nombre: "Pepe",
+    avatar: p1,
+    ultima_conexion: "2026-12-02T17:30:00",
+    estado: "Baila y se feliz que la vida es una.",
+    mensajes: [
+      {
+        id: 101,
+        autorId: "yo",
+        contenido: "Hola, Pepe!",
+        estado: "VISTO",
+        fecha: "2026-12-02T15:30:00",
+      },
+      {
+        id: 102,
+        autorId: 1,
+        contenido: "Hola! ¿Cómo andás?",
+        estado: "VISTO",
+        fecha: "2026-12-02T15:31:00",
+      },
+      {
+        id: 103,
+        autorId: 40,
+        contenido: "Todo bien, ¿vos?",
+        estado: "RECIBIDO",
+        fecha: "2026-12-02T15:32:00",
+      },
+    ],
+  },
+  {
+    id: 2,
+    nombre: "María",
+    avatar: null,
+    ultima_conexion: "2026-12-02T14:30:00",
+    estado: "Siempre de día ☀️",
+    mensajes: [
+      {
+        id: 201,
+        autorId: "yo",
+        contenido: "¿Estudiamos juntos mañana?",
+        estado: "VISTO",
+        fecha: "2026-12-02T13:10:00",
+      },
+      {
+        id: 202,
+        autorId: 2,
+        contenido: "¡Dale! ¿A qué hora?",
+        estado: "VISTO",
+        fecha: "2026-12-02T13:15:00",
+      },
+    ],
+  },
+  {
+    id: 3,
+    nombre: "Lucas",
+    avatar: p2,
+    ultima_conexion: "2026-12-02T18:05:00",
+    estado: "En el gimnasio",
+    mensajes: [
+      {
+        id: 301,
+        autorId: 3,
+        contenido: "¿Vas al gym hoy?",
+        estado: "VISTO",
+        fecha: "2026-12-02T17:00:00",
+      },
+      {
+        id: 302,
+        autorId: "yo",
+        contenido: "Sí, voy en un rato.",
+        estado: "VISTO",
+        fecha: "2026-12-02T17:05:00",
+      },
+    ],
+  },
+  {
+    id: 4,
+    nombre: "Sofía",
+    avatar: p3,
+    ultima_conexion: "2026-12-02T16:45:00",
+    estado: "Viviendo un día a la vez",
+    mensajes: [
+      {
+        id: 401,
+        autorId: "yo",
+        contenido: "¿Cómo te fue hoy?",
+        estado: "VISTO",
+        fecha: "2026-12-02T16:00:00",
+      },
+      {
+        id: 402,
+        autorId: 4,
+        contenido: "Bastante bien, por suerte 😊",
+        estado: "VISTO",
+        fecha: "2026-12-02T16:10:00",
+      },
+    ],
+  },
+  {
+    id: 5,
+    nombre: "Nico",
+    avatar: p4,
+    ultima_conexion: "2026-12-02T12:20:00",
+    estado: "Modo avión ✈️",
+    mensajes: [
+      {
+        id: 501,
+        autorId: 5,
+        contenido: "¿Tenés el apunte de la última clase?",
+        estado: "VISTO",
+        fecha: "2026-12-02T11:40:00",
+      },
+      {
+        id: 502,
+        autorId: "yo",
+        contenido: "Sí, ahora te lo paso.",
+        estado: "VISTO",
+        fecha: "2026-12-02T11:45:00",
+      },
+    ],
+  },
+  {
+    id: 6,
+    nombre: "Camila",
+    avatar: null,
+    ultima_conexion: "2026-12-02T18:15:00",
+    estado: "Café y música",
+    mensajes: [
+      {
+        id: 601,
+        autorId: "yo",
+        contenido: "¿Vamos por un café?",
+        estado: "VISTO",
+        fecha: "2026-12-02T17:20:00",
+      },
+      {
+        id: 602,
+        autorId: 6,
+        contenido: "¡Sí! Conozco un lugar nuevo.",
+        estado: "VISTO",
+        fecha: "2026-12-02T17:25:00",
+      },
+    ],
+  },
+  {
+    id: 7,
+    nombre: "Tomás",
+    avatar: p5,
+    ultima_conexion: "2026-12-02T09:10:00",
+    estado: "No molestar",
+    mensajes: [
+      {
+        id: 701,
+        autorId: 7,
+        contenido: "¿Me pasás el link del repositorio?",
+        estado: "VISTO",
+        fecha: "2026-12-02T08:55:00",
+      },
+      {
+        id: 702,
+        autorId: "yo",
+        contenido: "Sí, acá te lo mando.",
+        estado: "VISTO",
+        fecha: "2026-12-02T09:00:00",
+      },
+    ],
+  },
+  {
+    id: 8,
+    nombre: "Valentina",
+    avatar: null,
+    ultima_conexion: "2026-12-02T15:50:00",
+    estado: "🌻",
+    mensajes: [
+      {
+        id: 801,
+        autorId: "yo",
+        contenido: "¡Feliz cumple!",
+        estado: "VISTO",
+        fecha: "2026-12-02T15:00:00",
+      },
+      {
+        id: 802,
+        autorId: 8,
+        contenido: "¡Muchas gracias! ❤️",
+        estado: "VISTO",
+        fecha: "2026-12-02T15:05:00",
+      },
+    ],
+  },
+  {
+    id: 9,
+    nombre: "Martín",
+    avatar: null,
+    ultima_conexion: "2026-12-02T18:40:00",
+    estado: "Trabajando",
+    mensajes: [
+      {
+        id: 901,
+        autorId: 9,
+        contenido: "¿A qué hora nos juntamos?",
+        estado: "VISTO",
+        fecha: "2026-12-02T18:20:00",
+      },
+      {
+        id: 902,
+        autorId: "yo",
+        contenido: "A las ocho, en el lugar de siempre.",
+        estado: "VISTO",
+        fecha: "2026-12-02T18:25:00",
+      },
+    ],
+  },
+  {
+    id: 10,
+    nombre: "Julieta",
+    avatar: p6,
+    ultima_conexion: "2026-12-02T11:15:00",
+    estado: "Todo llega a su tiempo",
+    mensajes: [
+      {
+        id: 1001,
+        autorId: "yo",
+        contenido: "¿Viste la serie que te recomendé?",
+        estado: "VISTO",
+        fecha: "2026-12-02T10:00:00",
+      },
+      {
+        id: 1002,
+        autorId: 10,
+        contenido: "¡Sí! Ya voy por el tercer capítulo.",
+        estado: "VISTO",
+        fecha: "2026-12-02T10:10:00",
+      },
+    ],
+  },
+  {
+    id: 11,
+    nombre: "Franco",
+    avatar: p7,
+    ultima_conexion: "2026-12-02T17:55:00",
+    estado: "Dale para adelante",
+    mensajes: [
+      {
+        id: 1101,
+        autorId: 11,
+        contenido: "¿Terminaste el ejercicio?",
+        estado: "VISTO",
+        fecha: "2026-12-02T17:30:00",
+      },
+      {
+        id: 1102,
+        autorId: "yo",
+        contenido: "Me falta revisar un caso.",
+        estado: "VISTO",
+        fecha: "2026-12-02T17:35:00",
+      },
+    ],
+  },
+  {
+    id: 12,
+    nombre: "Agustina",
+    avatar: p8,
+    ultima_conexion: "2026-12-02T13:25:00",
+    estado: "En mi mundo",
+    mensajes: [
+      {
+        id: 1201,
+        autorId: "yo",
+        contenido: "¿Tenés la dirección del evento?",
+        estado: "VISTO",
+        fecha: "2026-12-02T12:40:00",
+      },
+      {
+        id: 1202,
+        autorId: 12,
+        contenido: "Sí, te la mando en un minuto.",
+        estado: "VISTO",
+        fecha: "2026-12-02T12:45:00",
+      },
+    ],
+  },
+  {
+    id: 13,
+    nombre: "Diego",
+    avatar: null,
+    ultima_conexion: "2026-12-02T16:30:00",
+    estado: "A full",
+    mensajes: [
+      {
+        id: 1301,
+        autorId: 13,
+        contenido: "¿Jugamos un partido mañana?",
+        estado: "VISTO",
+        fecha: "2026-12-02T16:00:00",
+      },
+      {
+        id: 1302,
+        autorId: "yo",
+        contenido: "Dale, avisame el horario.",
+        estado: "VISTO",
+        fecha: "2026-12-02T16:05:00",
+      },
+    ],
+  },
+  {
+    id: 14,
+    nombre: "Florencia",
+    avatar: null,
+    ultima_conexion: "2026-12-02T18:10:00",
+    estado: "✨",
+    mensajes: [
+      {
+        id: 1401,
+        autorId: "yo",
+        contenido: "¿Te gustó el lugar?",
+        estado: "VISTO",
+        fecha: "2026-12-02T17:45:00",
+      },
+      {
+        id: 1402,
+        autorId: 14,
+        contenido: "¡Sí! Tenemos que volver.",
+        estado: "VISTO",
+        fecha: "2026-12-02T17:50:00",
+      },
+    ],
+  },
+  {
+    id: 15,
+    nombre: "Agustín",
+    avatar: p9,
+    ultima_conexion: "2026-12-02T08:30:00",
+    estado: "Buen día ☕",
+    mensajes: [
+      {
+        id: 1501,
+        autorId: 15,
+        contenido: "¿A qué hora empieza la clase?",
+        estado: "VISTO",
+        fecha: "2026-12-02T08:10:00",
+      },
+      {
+        id: 1502,
+        autorId: "yo",
+        contenido: "A las nueve.",
+        estado: "VISTO",
+        fecha: "2026-12-02T08:15:00",
+      },
+    ],
+  },
+  {
+    id: 16,
+    nombre: "Lucía",
+    avatar: null,
+    ultima_conexion: "2026-12-02T14:05:00",
+    estado: "Respirá, todo va a estar bien",
+    mensajes: [
+      {
+        id: 1601,
+        autorId: "yo",
+        contenido: "¿Cómo estás?",
+        estado: "VISTO",
+        fecha: "2026-12-02T13:30:00",
+      },
+      {
+        id: 1602,
+        autorId: 16,
+        contenido: "Bien, gracias por preguntar 😊",
+        estado: "VISTO",
+        fecha: "2026-12-02T13:35:00",
+      },
+    ],
+  },
+  {
+    id: 17,
+    nombre: "Santiago",
+    avatar: null,
+    ultima_conexion: "2026-12-02T19:00:00",
+    estado: "En línea",
+    mensajes: [
+      {
+        id: 1701,
+        autorId: 17,
+        contenido: "¿Me ayudás con React?",
+        estado: "VISTO",
+        fecha: "2026-12-02T18:40:00",
+      },
+      {
+        id: 1702,
+        autorId: "yo",
+        contenido: "Sí, ¿qué problema tenés?",
+        estado: "VISTO",
+        fecha: "2026-12-02T18:45:00",
+      },
+    ],
+  },
+  {
+    id: 18,
+    nombre: "Micaela",
+    avatar: null,
+    ultima_conexion: "2026-12-02T12:50:00",
+    estado: "Sonreí más",
+    mensajes: [
+      {
+        id: 1801,
+        autorId: "yo",
+        contenido: "¿Vamos al cine el finde?",
+        estado: "VISTO",
+        fecha: "2026-12-02T12:20:00",
+      },
+      {
+        id: 1802,
+        autorId: 18,
+        contenido: "¡Me encanta la idea!",
+        estado: "VISTO",
+        fecha: "2026-12-02T12:25:00",
+      },
+    ],
+  },
+  {
+    id: 19,
+    nombre: "Pablo",
+    avatar: null,
+    ultima_conexion: "2026-12-02T16:20:00",
+    estado: "De vuelta al ruedo",
+    mensajes: [
+      {
+        id: 1901,
+        autorId: 19,
+        contenido: "¿Tenés el archivo del trabajo?",
+        estado: "VISTO",
+        fecha: "2026-12-02T15:55:00",
+      },
+      {
+        id: 1902,
+        autorId: "yo",
+        contenido: "Sí, te lo comparto ahora.",
+        estado: "VISTO",
+        fecha: "2026-12-02T16:00:00",
+      },
+    ],
+  },
+  {
+    id: 20,
+    nombre: "Carolina",
+    avatar: null,
+    ultima_conexion: "2026-12-02T18:25:00",
+    estado: "Agradecida por todo",
+    mensajes: [
+      {
+        id: 2001,
+        autorId: "yo",
+        contenido: "¿Te llegó el mensaje anterior?",
+        estado: "RECIBIDO",
+        fecha: "2026-12-02T18:00:00",
+      },
+      {
+        id: 2002,
+        autorId: 20,
+        contenido: "Sí, recién lo vi.",
+        estado: "VISTO",
+        fecha: "2026-12-02T18:05:00",
+      },
+    ],
+  },
+];
+export default ContactState;

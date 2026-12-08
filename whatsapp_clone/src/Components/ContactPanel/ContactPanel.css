@@ -1,0 +1,32 @@
+
+.contact-panel {
+    width: 380px;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #111b21;
+    border-right: 1px solid #303d45;
+    box-sizing: border-box;
+}
+
+.contact-panel-header {
+    padding: 20px 16px 12px;
+}
+
+.contact-panel-header h2 {
+    margin: 0;
+    color: #e9edef;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.contact-panel-tools {
+    padding: 8px 16px;
+}
+
+.contact-panel-list {
+    flex: 1;
+    overflow-y: auto;
+}

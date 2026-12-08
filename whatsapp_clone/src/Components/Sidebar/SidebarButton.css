@@ -1,0 +1,16 @@
+.sidebar-button{
+    height: 40px;
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    border: none;
+}
+.active{
+    background-color: rgba(201, 205, 206, 0.634);
+    svg{
+        background-color: beige;
+    }
+}

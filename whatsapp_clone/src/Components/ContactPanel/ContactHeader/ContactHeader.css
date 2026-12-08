@@ -1,0 +1,44 @@
+.Header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.Title{
+    font-size: 30px;
+}
+
+.ContainerButton{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.Button{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    width: 40px;
+    border-radius: 50px;
+    border: none;
+    background-color: #111B21;
+}
+
+.Button:hover{
+    background-color: #555e5e;
+}
+
+.ButtonGreen{
+    background-color:#36C270;
+    svg{
+        color: #111B21;
+    }
+}
+.ButtonGreen:hover{
+    background-color:#53ca85;
+}
